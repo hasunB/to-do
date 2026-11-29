@@ -3,7 +3,8 @@ package main
 import (
 	"log"
 	"net/http"
-	"todo-api/internals/domain/todo/handlers"
+	todoHandlers "todo-api/internals/domain/todo/handlers"
+	userHandlers "todo-api/internals/domain/user/handlers"
 	"todo-api/internals/infrastructure/config"
 	"todo-api/internals/infrastructure/database"
 
@@ -38,11 +39,15 @@ func main() {
     })
   })
 
-  router.POST("/todos", handlers.CreateTodoHandler(pool))
-  router.GET("/todos", handlers.GetAllTodoHandler(pool))
-  router.GET("/todos/:id", handlers.GetTodoByIDHandler(pool))
-  router.PUT("/todos/:id", handlers.UpdateTodoHandler(pool))
-  router.DELETE("/todos/:id", handlers.DeleteTodoHandler(pool))
+  router.POST("/todos", todoHandlers.CreateTodoHandler(pool))
+  router.GET("/todos", todoHandlers.GetAllTodoHandler(pool))
+  router.GET("/todos/:id", todoHandlers.GetTodoByIDHandler(pool))
+  router.PUT("/todos/:id", todoHandlers.UpdateTodoHandler(pool))
+  router.DELETE("/todos/:id", todoHandlers.DeleteTodoHandler(pool))
+
+  router.POST("/auth/register", userHandlers.CreateUserHandler(pool))
+  router.POST("/auth/login", userHandlers.LoginHandler(pool, cfg))
+  
   
 
   router.Run(":" + cfg.Port)
