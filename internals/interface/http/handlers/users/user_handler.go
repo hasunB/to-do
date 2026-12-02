@@ -109,3 +109,14 @@ func LoginHandler(pool *pgxpool.Pool, cfg *config.Config) gin.HandlerFunc {
 		})
 	}
 }
+
+func TestProtectedHandler() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		userID, ok := c.Get("user_id")
+		if !ok {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "User_id not found"})
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"message": "Protected route", "user_id": userID})
+	}
+}
